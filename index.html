@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Work Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-graduation-cap"></i> School Work Manager</h1>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-number" id="totalTasks">0</span>
+                    <span class="stat-label">Total Tasks</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="completedTasks">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="pendingTasks">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-class="all">
+                <i class="fas fa-list"></i> All Classes
+            </button>
+            <button class="nav-btn" data-class="class1">
+                <i class="fas fa-book"></i> <span class="class-name" data-class="class1">Math</span>
+            </button>
+            <button class="nav-btn" data-class="class2">
+                <i class="fas fa-flask"></i> <span class="class-name" data-class="class2">Science</span>
+            </button>
+            <button class="nav-btn" data-class="class3">
+                <i class="fas fa-globe"></i> <span class="class-name" data-class="class3">History</span>
+            </button>
+            <button class="nav-btn" data-class="class4">
+                <i class="fas fa-pen"></i> <span class="class-name" data-class="class4">English</span>
+            </button>
+            <button class="nav-btn" data-class="class5">
+                <i class="fas fa-palette"></i> <span class="class-name" data-class="class5">Art</span>
+            </button>
+        </nav>
+
+        <!-- Class Name Editor -->
+        <div class="class-editor">
+            <h3>Customize Your Classes</h3>
+            <div class="class-inputs">
+                <input type="text" id="className1" placeholder="Class 1 Name" value="Math">
+                <input type="text" id="className2" placeholder="Class 2 Name" value="Science">
+                <input type="text" id="className3" placeholder="Class 3 Name" value="History">
+                <input type="text" id="className4" placeholder="Class 4 Name" value="English">
+                <input type="text" id="className5" placeholder="Class 5 Name" value="Art">
+            </div>
+            <button id="saveClassNames" class="btn btn-primary">Save Class Names</button>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="add-task-form">
+            <h3>Add New Assignment</h3>
+            <form id="taskForm">
+                <div class="form-row">
+                    <input type="text" id="taskTitle" placeholder="Assignment title" required>
+                    <select id="taskClass" required>
+                        <option value="">Select Class</option>
+                        <option value="class1">Math</option>
+                        <option value="class2">Science</option>
+                        <option value="class3">History</option>
+                        <option value="class4">English</option>
+                        <option value="class5">Art</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="date" id="taskDueDate" required>
+                    <select id="taskPriority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+                <textarea id="taskDescription" placeholder="Assignment description (optional)" rows="3"></textarea>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Assignment
+                </button>
+            </form>
+        </div>
+
+        <!-- Tasks Display -->
+        <div class="tasks-section">
+            <div class="tasks-header">
+                <h3 id="sectionTitle">All Assignments</h3>
+                <div class="filter-controls">
+                    <select id="sortBy">
+                        <option value="dueDate">Sort by Due Date</option>
+                        <option value="priority">Sort by Priority</option>
+                        <option value="class">Sort by Class</option>
+                        <option value="created">Sort by Created</option>
+                    </select>
+                    <button id="toggleCompleted" class="btn btn-secondary">
+                        <i class="fas fa-eye"></i> Hide Completed
+                    </button>
+                </div>
+            </div>
+            <div id="tasksList" class="tasks-list">
+                <!-- Tasks will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+            <i class="fas fa-clipboard-list"></i>
+            <h3>No assignments yet</h3>
+            <p>Add your first assignment to get started!</p>
+        </div>
+    </div>
+
+    <!-- Task Modal for Editing -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Edit Assignment</h3>
+            <form id="editTaskForm">
+                <input type="hidden" id="editTaskId">
+                <div class="form-row">
+                    <input type="text" id="editTaskTitle" placeholder="Assignment title" required>
+                    <select id="editTaskClass" required>
+                        <option value="">Select Class</option>
+                        <option value="class1">Math</option>
+                        <option value="class2">Science</option>
+                        <option value="class3">History</option>
+                        <option value="class4">English</option>
+                        <option value="class5">Art</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="date" id="editTaskDueDate" required>
+                    <select id="editTaskPriority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+                <textarea id="editTaskDescription" placeholder="Assignment description (optional)" rows="3"></textarea>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
